@@ -14,6 +14,8 @@ try {
 } catch { /* Keep the console as the safe destination. */ }
 const form = document.querySelector('#auth-form');
 const errorBox = document.querySelector('#auth-error');
+const passwordConfirm = document.querySelector('#password-confirm');
+const passwordConfirmField = document.querySelector('#password-confirm-field');
 function setActionLabel(button, label) {
   button.innerHTML = `${label} <svg class="svg-icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>`;
 }
@@ -25,6 +27,9 @@ function selectMode(next) {
   document.querySelector('#name-field').hidden = mode !== 'signup';
   document.querySelector('#email-field').hidden = false;
   document.querySelector('#password-field').hidden = false;
+  passwordConfirmField.hidden = mode !== 'signup';
+  passwordConfirm.required = mode === 'signup';
+  if (mode !== 'signup') passwordConfirm.value = '';
   document.querySelector('#forgot-password').hidden = mode !== 'login';
   document.querySelector('#otp-field').hidden = true;
   document.querySelector('#name').required = mode === 'signup';
@@ -53,6 +58,9 @@ function selectRecoveryMode(next) {
   document.querySelector('#email-field').hidden = next !== 'forgot';
   document.querySelector('#email').required = next === 'forgot';
   document.querySelector('#password-field').hidden = next !== 'reset-password';
+  passwordConfirmField.hidden = true;
+  passwordConfirm.required = false;
+  passwordConfirm.value = '';
   document.querySelector('#password').required = next === 'reset-password';
   document.querySelector('#password').autocomplete = 'new-password';
   const copy = {
@@ -83,6 +91,12 @@ document.querySelector('#show-password').addEventListener('click', event => {
 document.querySelector('#forgot-password').addEventListener('click', () => selectRecoveryMode('forgot'));
 form.addEventListener('submit', async event => {
   event.preventDefault(); errorBox.hidden = true;
+  if (mode === 'signup' && document.querySelector('#password').value !== passwordConfirm.value) {
+    errorBox.textContent = '비밀번호가 일치하지 않습니다.';
+    errorBox.hidden = false;
+    passwordConfirm.focus();
+    return;
+  }
   const button = document.querySelector('#auth-submit'); button.disabled = true; button.textContent = '잠시만 기다려주세요…';
   const payload = mode === 'verify-email'
     ? {token: recoveryToken}
@@ -105,6 +119,9 @@ form.addEventListener('submit', async event => {
     if (data.mfa_required) {
       otpChallenge = data.challenge_token;
       document.querySelector('#password').value = '';
+      passwordConfirm.value = '';
+      passwordConfirm.required = false;
+      passwordConfirmField.hidden = true;
       document.querySelector('.auth-tabs').hidden = true;
       document.querySelector('#name-field').hidden = true;
       document.querySelector('#email-field').hidden = true;
@@ -139,6 +156,7 @@ form.addEventListener('submit', async event => {
       return;
     }
     document.querySelector('#password').value = '';
+    passwordConfirm.value = '';
     document.querySelector('#otp-code').value = '';
     window.location.replace(destination);
   } catch (error) {

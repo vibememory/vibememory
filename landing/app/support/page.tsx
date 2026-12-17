@@ -28,13 +28,13 @@ export default function Support() {
     name: "Vibe Memory Support",
     description,
     url: "https://vibememory.io/support",
-    inLanguage: ["ko-KR", "en"],
+    inLanguage: ["ko-KR", "en-US", "zh-CN", "ja-JP", "es-ES", "vi-VN", "th-TH"],
     isPartOf: { "@id": "https://vibememory.io/#website" },
   };
   return (
     <>
       <SeoJsonLd data={jsonLd} />
-      <LegacyPage {...page} pageStylesheet="/assets/guide.css" />
+      <LegacyPage {...page} pageStylesheet="/assets/guide.css" scripts={["/assets/localized-pages.js"]} />
     </>
   );
 }

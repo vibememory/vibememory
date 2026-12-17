@@ -14,14 +14,6 @@
   },
   "knownBlockers": [
     {
-      "id": "privacyPolicyURL",
-      "reason": "An operator-reviewed privacy policy covering actual collection, use, sharing, retention, deletion, and Vault MCP disclosure has not been published."
-    },
-    {
-      "id": "termsOfServiceURL",
-      "reason": "Operator-approved terms of service have not been published."
-    },
-    {
       "id": "demo_recording_url",
       "reason": "No real reviewer-accessible recording of the packaged version has been produced and verified."
     },

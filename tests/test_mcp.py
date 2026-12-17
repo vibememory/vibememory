@@ -43,6 +43,30 @@ def register(client, name="Claude"):
     return response.json()
 
 
+def test_antigravity_local_and_remote_oauth_callbacks_register(settings):
+    settings = settings.model_copy(update={"public_origin": ORIGIN})
+    with TestClient(create_app(settings, SpyEmbedder())) as client:
+        metadata = client.get("/.well-known/oauth-authorization-server").json()
+        assert metadata["registration_endpoint"] == ORIGIN + "/oauth/register"
+        assert "S256" in metadata["code_challenge_methods_supported"]
+        for name, callback in (
+            ("Google Antigravity", "https://antigravity.google/oauth-callback"),
+            ("Google Antigravity Remote", "https://antigravity.google.com/oauth/callback"),
+        ):
+            response = client.post(
+                "/oauth/register",
+                json={
+                    "client_name": name,
+                    "redirect_uris": [callback],
+                    "token_endpoint_auth_method": "none",
+                    "grant_types": ["authorization_code", "refresh_token"],
+                    "response_types": ["code"],
+                },
+            )
+            assert response.status_code == 201, response.text
+            assert response.json()["redirect_uris"] == [callback]
+
+
 def authorize(client, registration, scopes="memory:read memory:write feature:write"):
     verifier = "p" * 64
     params = {

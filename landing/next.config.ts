@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   poweredByHeader: false,
   images: { unoptimized: true },
-  generateBuildId: async () => "vibe-memory-20261109-v039-4",
+  generateBuildId: async () => "vibe-memory-20261111-v040-7",
 };
 
 export default nextConfig;

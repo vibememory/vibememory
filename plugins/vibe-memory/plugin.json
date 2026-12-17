@@ -35,6 +35,8 @@
         ],
         "websiteURL": "https://vibememory.io",
         "supportURL": "https://vibememory.io/support",
+        "privacyPolicyURL": "https://vibememory.io/privacy",
+        "termsOfServiceURL": "https://vibememory.io/terms",
         "logo": "./assets/icon.png",
         "composerIcon": "./assets/icon.png",
         "brandColor": "#315BFB"
@@ -98,7 +100,7 @@
         }
       },
       "publication": {
-        "release_notes": "Adds explicit product and Vault boundaries, reproducible MCP review cases, a public support route, and submission-readiness validation.",
+        "release_notes": "Adds explicit product and Vault boundaries, reproducible MCP review cases, hosted privacy and terms pages, a public support route, and submission-readiness validation.",
         "countries": []
       }
     }

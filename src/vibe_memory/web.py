@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 from fastapi import Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 LEGACY_CLI_USER_AGENT = re.compile(r"^VibeMemoryCLI/(\d+)\.(\d+)\.(\d+)(?:\s|$)")
@@ -29,6 +29,18 @@ def mount_web(app, configured=None):
         directory = packaged if (packaged / "index.html").is_file() else source
         if not (directory / "index.html").is_file():
             return
+
+    @app.middleware("http")
+    async def exclude_hosted_policy_pages(request, call_next):
+        """The public operator policies do not govern independent self-hosted deployments."""
+        path = request.url.path
+        hosted_only = any(
+            path == prefix or path.startswith(prefix + "/") or path.startswith(prefix + ".")
+            for prefix in ("/privacy", "/terms")
+        )
+        if hosted_only:
+            return Response(status_code=404, headers={"Cache-Control": "no-store"})
+        return await call_next(request)
 
     @app.middleware("http")
     async def fresh_skills(request, call_next):

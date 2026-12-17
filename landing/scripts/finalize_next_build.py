@@ -16,6 +16,8 @@ required = [
     "console.html",
     "guide.html",
     "support.html",
+    "privacy.html",
+    "terms.html",
     "404.html",
 ]
 missing = [name for name in required if not (exported / name).is_file()]

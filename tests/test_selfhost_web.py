@@ -55,7 +55,7 @@ def test_console_and_api_share_one_origin(settings):
         product_styles = client.get("/assets/product-ui.css")
         responsive_styles = client.get("/assets/console-fixes.css")
         icon_sprite = client.get("/assets/icons.svg")
-        social_image = client.get("/assets/og-vibe-memory-v2.png")
+        social_image = client.get("/assets/og-vibe-memory-v3.png")
         web_manifest = client.get("/site.webmanifest")
         robots = client.get("/robots.txt")
         sitemap = client.get("/sitemap.xml")
@@ -65,10 +65,10 @@ def test_console_and_api_share_one_origin(settings):
         error_contract = client.get("/contracts/v1/error-contract.json")
         openapi_profile = client.get("/contracts/v1/openapi-profile.json")
         contract_governance = client.get("/contracts/GOVERNANCE.md")
-        assert "Vibe Memory — AI 에이전트를 위한 공유 기억 레이어" in landing
+        assert "Vibe Memory — AI 에이전트용 공유 상태·기억 인프라" in landing
         assert 'rel="canonical" href="https://vibememory.io"' in landing
         assert 'name="twitter:card" content="summary_large_image"' in landing
-        assert 'property="og:image" content="https://vibememory.io/assets/og-vibe-memory-v2.png"' in landing
+        assert 'property="og:image" content="https://vibememory.io/assets/og-vibe-memory-v3.png"' in landing
         assert 'type="application/ld+json"' in landing
         assert '"@type":"SoftwareApplication"' in landing
         assert '"@type":"WebSite"' in landing
@@ -138,10 +138,8 @@ def test_console_and_api_share_one_origin(settings):
         assert 'class="landing-page"' in landing
         assert "Readable landing typography" in landing_styles.text
         assert "Large-screen readability pass" in landing_styles.text
-        assert ".landing-page .feature p{font-size:14px}" in landing_styles.text
-        assert ".landing-page .faq details p{font-size:14px}" in landing_styles.text
-        assert ".landing-page .feature p{font-size:15px}" in landing_styles.text
-        assert ".landing-page .faq details p{font-size:15px}" in landing_styles.text
+        assert ".landing-page .feature p{font-size:16px}" in landing_styles.text
+        assert ".landing-page .faq details p{font-size:16px}" in landing_styles.text
         assert ".landing-page .hero-connect{padding:0;border:0;border-radius:0;background:none;box-shadow:none}" in landing_styles.text
         assert ".landing-page .hero{align-items:center}" in landing_styles.text
         assert ".landing-page .hero-copy{padding-top:0}" in landing_styles.text
@@ -162,7 +160,7 @@ def test_console_and_api_share_one_origin(settings):
         assert 'class="skill-agent-tools"' in landing
         assert "Claude Code" in landing
         assert "Codex" in landing
-        assert "Cursor" in landing
+        assert "Grok Build" in landing
         assert "Muse Code" in landing
         assert "OpenClaw" in landing
         assert "Hermes" in landing
@@ -179,32 +177,32 @@ def test_console_and_api_share_one_origin(settings):
         assert 'class="hero-connect"' in landing
         assert 'class="button button-outline" href="/console"' in landing
         assert 'href="/guide#skill"' in landing
-        assert "한 에이전트의 작업을," in landing
-        assert "서버 LLM 호출 없음" in landing
+        assert "한 에이전트가 남긴 결정과 진행 상태를" in landing
+        assert "서버는 LLM을 호출하거나 외부 작업을 실행하지 않습니다." in landing
         assert "실제 사용자 데이터가 아닙니다" in landing
         assert 'class="hero-support"' in landing
-        assert 'class="memory-showcase wrap"' in landing
+        assert 'class="memory-showcase wrap presentation-slide"' in landing
         assert 'class="connect-ways wrap section"' not in landing
         assert landing.index('class="hero-connect"') < landing.index('id="how"')
         assert 'href="https://chatgpt.com/plugins/plugins_6ae31884dce08191b5b77fc3e1844cec"' in landing
         assert 'href="https://claude.ai/customize/connectors"' in landing
         assert 'data-use-mcp="chatgpt"' in landing
         assert "`${location.origin}/mcp`" in landing_script.text
-        assert '<script src="/assets/theme-init.js?v=20261109-v039-4"></script>' in landing
-        assert '<link rel="stylesheet" href="/assets/fonts/noto-sans-jp.css?v=20261109-v039-4"' in landing
-        assert '<link rel="stylesheet" href="/assets/fonts/noto-sans-sc.css?v=20261109-v039-4"' in landing
-        assert '<link rel="stylesheet" href="/assets/fonts/noto-sans-thai.css?v=20261109-v039-4"' in landing
-        assert '<link rel="stylesheet" href="/assets/theme.css?v=20261109-v039-4"' in landing
-        assert '<link rel="stylesheet" href="/assets/product-ui.css?v=20261109-v039-4"' in landing
-        assert '<script src="/assets/theme.js?v=20261109-v039-4" defer="">' in landing
-        assert '<script src="/assets/i18n.js?v=20261109-v039-4" defer="">' in landing
-        assert '<script src="/assets/install-prompt.js?v=20261109-v039-4" defer="">' in landing
-        assert '<script src="/assets/app.js?v=20261109-v039-4" defer="">' in landing
-        assert '<script src="/assets/vendor/cytoscape.min.js?v=20261109-v039-4" defer="">' in console
-        assert '<script src="/assets/ui-kit.js?v=20261109-v039-4" defer="">' in console
-        assert '<script src="/assets/console.js?v=20261109-v039-4" defer="">' in console
-        assert '<script src="/assets/ui-kit.js?v=20261109-v039-4" defer="">' in admin
-        assert '<script src="/assets/admin.js?v=20261109-v039-4" defer="">' in admin
+        assert '<script src="/assets/theme-init.js?v=20261202-ui-1"></script>' in landing
+        assert '<link rel="stylesheet" href="/assets/fonts/noto-sans-jp.css?v=20261202-ui-1"' in landing
+        assert '<link rel="stylesheet" href="/assets/fonts/noto-sans-sc.css?v=20261202-ui-1"' in landing
+        assert '<link rel="stylesheet" href="/assets/fonts/noto-sans-thai.css?v=20261202-ui-1"' in landing
+        assert '<link rel="stylesheet" href="/assets/theme.css?v=20261202-ui-1"' in landing
+        assert '<link rel="stylesheet" href="/assets/product-ui.css?v=20261202-ui-1"' in landing
+        assert '<script src="/assets/theme.js?v=20261202-ui-1" defer="">' in landing
+        assert '<script src="/assets/i18n.js?v=20261202-ui-1" defer="">' in landing
+        assert '<script src="/assets/install-prompt.js?v=20261202-ui-1" defer="">' in landing
+        assert '<script src="/assets/app.js?v=20261202-ui-1" defer="">' in landing
+        assert '<script src="/assets/vendor/cytoscape.min.js?v=20261202-ui-1" defer="">' in console
+        assert '<script src="/assets/ui-kit.js?v=20261202-ui-1" defer="">' in console
+        assert '<script src="/assets/console.js?v=20261202-ui-1" defer="">' in console
+        assert '<script src="/assets/ui-kit.js?v=20261202-ui-1" defer="">' in admin
+        assert '<script src="/assets/admin.js?v=20261202-ui-1" defer="">' in admin
         assert 'class="admin-overview-grid"' in admin
         assert "function renderOverview()" in admin_script.text
         assert "/v1/admin/feature-requests?limit=5&offset=0" in admin_script.text
@@ -259,17 +257,17 @@ def test_console_and_api_share_one_origin(settings):
         assert "sessionStorage.setItem('vibe-memory-vault-capture'" in capture_script.text
         assert "history.replaceState(null, '', '/capture')" in capture_script.text
         assert "location.origin" in install_script.text
-        assert "releases/latest/download/vibe-memory-skill.zip" in install_script.text
-        assert "releases/latest/download/SKILL.md" in install_script.text
+        assert "`${base}/downloads/vibe-memory-skill.zip`" in install_script.text
+        assert "`${base}/skills/vibe-memory/SKILL.md`" in install_script.text
         assert "login --url" in install_script.text
         assert "--vault-access --no-browser" in install_script.text
         assert 'id="vault-access" type="checkbox" checked' in connect
         assert 'class="ui-choice-card ui-choice-card--sensitive"' in connect
         assert 'class="ui-choice-control"' in connect
         assert 'class="ui-choice-state"' in connect
-        assert '/assets/ui-kit.css?v=20261109-v039-4' in connect
-        assert '/assets/theme.css?v=20261109-v039-4' in connect
-        assert '/assets/product-ui.css?v=20261109-v039-4' in connect
+        assert '/assets/ui-kit.css?v=20261202-ui-1' in connect
+        assert '/assets/theme.css?v=20261202-ui-1' in connect
+        assert '/assets/product-ui.css?v=20261202-ui-1' in connect
         theme_init_script = client.get("/assets/theme-init.js").text
         theme_script = client.get("/assets/theme.js").text
         theme_styles = client.get("/assets/theme.css").text
@@ -323,13 +321,13 @@ def test_console_and_api_share_one_origin(settings):
         assert "Mốc thời gian chuẩn của Vibe Memory là UTC" in install_script.text
         assert "เวลามาตรฐานของ Vibe Memory คือ UTC" in install_script.text
         assert "['ko', 'en', 'zh', 'ja', 'es', 'vi', 'th']" in locale_script.text
-        assert "Một bộ nhớ cho mọi tác nhân" in locale_script.text
-        assert "หนึ่งความทรงจำสำหรับทุกเอเจนต์" in locale_script.text
+        assert "Một bộ nhớ dùng chung" in locale_script.text
+        assert "หน่วยความจำเดียวกัน" in locale_script.text
         assert "vm-language" in locale_script.text
         assert "window.vmSetLocale = setLocale" in locale_script.text
         assert "guideHtmlRows" in locale_script.text
         assert "attributeFilter:['placeholder','aria-label','title']" in locale_script.text
-        assert "Cursor, Muse Code, OpenClaw" in console_script.text
+        assert "Grok Build, Muse Code" in console_script.text
         assert "_next/static" in landing
         assert "vault exec" in console_script.text
         assert "/v1/vault-access-audit?limit=100" in console_script.text
@@ -455,3 +453,21 @@ def test_console_and_api_share_one_origin(settings):
 def test_explicit_web_directory_rejects_missing_index(settings, tmp_path):
     with pytest.raises(ValueError, match="MEMORY_WEB_DIR"):
         create_app(settings.model_copy(update={"web_dir": tmp_path / "missing"}), SpyEmbedder())
+
+
+def test_selfhost_excludes_hosted_policy_pages(settings):
+    settings = settings.model_copy(update={"public_origin": "http://testserver"})
+    with TestClient(create_app(settings, SpyEmbedder())) as client:
+        for path in (
+            "/privacy",
+            "/privacy/",
+            "/privacy.html",
+            "/privacy.txt",
+            "/terms",
+            "/terms/",
+            "/terms.html",
+            "/terms.txt",
+        ):
+            response = client.get(path)
+            assert response.status_code == 404
+            assert response.headers["cache-control"] == "no-store"

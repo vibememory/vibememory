@@ -27,9 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Vibe Memory",
       title: `${guide.name} × Vibe Memory 연결 가이드`,
       description,
-      images: [{ url: "/assets/og-vibe-memory-v2.png", width: 1200, height: 630, alt: `${guide.name} Vibe Memory guide` }],
+      images: [{ url: "/assets/og-vibe-memory-v3.png", width: 1200, height: 630, alt: `${guide.name} Vibe Memory guide` }],
     },
-    twitter: { card: "summary_large_image", title: `${guide.name} × Vibe Memory`, description, images: ["/assets/og-vibe-memory-v2.png"] },
+    twitter: { card: "summary_large_image", title: `${guide.name} × Vibe Memory`, description, images: ["/assets/og-vibe-memory-v3.png"] },
   };
 }
 

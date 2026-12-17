@@ -18,6 +18,7 @@ def test_agent_support_matrix_is_shared_and_honest():
         "muse",
         "hermes",
         "openclaw",
+        "antigravity",
     }
     harness_routes = {f"/guide/{guide['slug']}" for guide in harnesses["guides"]}
     for agent in data["agents"]:
@@ -31,10 +32,12 @@ def test_agent_support_matrix_is_shared_and_honest():
         assert agent["verified_version"]
         assert agent["limitations"]
         assert agent["installation_url"] in harness_routes
+        assert (ROOT / "landing/public" / agent["icon"].lstrip("/")).is_file()
 
     component = (ROOT / "landing/components/AgentSupportMatrix.tsx").read_text()
     assert 'from "@/data/agent-support.json"' in component
-    assert "이 연동에 SSE 연결은 필요하지 않습니다" in component
+    assert "support.agents.map" in component
+    assert "agent.installation_url" in component
 
 
 def test_product_harness_guides_cover_every_supported_agent():
@@ -73,3 +76,44 @@ def test_generated_agent_support_document_is_current():
         check=False,
     )
     assert completed.returncode == 0, completed.stdout + completed.stderr
+
+
+def test_harness_release_information_is_separate_from_tested_floor():
+    support = json.loads((ROOT / "landing/data/agent-support.json").read_text())
+    guides = json.loads((ROOT / "landing/data/harness-guides.json").read_text())
+    assert support["version_checked_at"].endswith("Z")
+    assert guides["version_checked_at"] == support["version_checked_at"]
+    by_id = {agent["id"]: agent for agent in support["agents"]}
+    for guide in guides["guides"]:
+        agent = by_id[guide["id"]]
+        assert guide.get("latest_version") == agent.get("latest_version")
+        assert guide.get("latest_version_url") == agent.get("latest_version_url")
+        if guide["id"] != "antigravity":
+            assert guide["latest_version"]
+            assert guide["latest_version_url"].startswith("https://")
+            assert guide["minimum_version"] != guide["latest_version"]
+
+
+def test_harness_examples_follow_current_command_and_permission_contracts():
+    data = json.loads((ROOT / "landing/data/harness-guides.json").read_text())
+    guides = {guide["id"]: guide for guide in data["guides"]}
+    assert "muse mcp login vibe-memory" in guides["muse"]["mcp_commands"]
+    assert '"transport": "streamable_http"' in guides["muse"]["mcp_commands"][0]
+    assert "/reload mcp" in guides["hermes"]["mcp_commands"]
+    assert "allowPromptModification" in guides["openclaw"]["install_note"]
+    assert "allowPromptInjection" not in (ROOT / "docs/agent-hooks.md").read_text()
+    prompt = (ROOT / "landing/public/assets/install-prompt.js").read_text()
+    assert "allowPromptInjection" not in prompt
+    assert "`${base}/downloads/vibe-memory-skill.zip`" in prompt
+
+
+def test_grok_build_brand_keeps_cursor_hook_paths_and_guide_link():
+    support = json.loads((ROOT / "landing/data/agent-support.json").read_text())
+    data = json.loads((ROOT / "landing/data/harness-guides.json").read_text())
+    agent = next(agent for agent in support["agents"] if agent["id"] == "cursor")
+    guide = next(guide for guide in data["guides"] if guide["id"] == "cursor")
+    assert agent["name"] == guide["name"] == "Grok Build"
+    assert guide["slug"] == "cursor"
+    assert agent["installation_url"] == "/guide/cursor"
+    assert ".cursor/hooks.json" in guide["config_paths"]
+    assert any("grok.com/news/cursor-is-now-grok-build" in doc["url"] for doc in guide["official_docs"])

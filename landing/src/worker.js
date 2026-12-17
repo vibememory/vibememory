@@ -36,7 +36,11 @@ export default {
       ['/index', '/'],
       ['/index.html', '/'],
       ['/guide.html', '/guide'],
-      ['/guide/', '/guide']
+      ['/guide/', '/guide'],
+      ['/privacy.html', '/privacy'],
+      ['/privacy/', '/privacy'],
+      ['/terms.html', '/terms'],
+      ['/terms/', '/terms']
     ]);
     const canonicalPath = canonicalRedirects.get(url.pathname);
     if (canonicalPath && ['GET', 'HEAD'].includes(request.method)) {

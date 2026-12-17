@@ -12,15 +12,15 @@ function UiIcon({ name }: { name: string }) {
 
 export function SurfaceCapabilityGuide({ compact = false }: { compact?: boolean }) {
   return (
-    <section className={`surface-support-section${compact ? " is-compact" : " section wrap"}`} id="surface-support">
+    <section className={`surface-support-section${compact ? " is-compact" : " section wrap presentation-slide"}`} data-slide={compact ? undefined : "10"} data-slide-label={compact ? undefined : "CONNECTIONS"} id="surface-support">
       <div className="surface-support-heading">
         <div>
-          <p className="eyebrow">CHOOSE YOUR AI SURFACE · UTC {support.verified_at.slice(0, 10)}</p>
-          <h2>같은 AI라도,<br />연결 범위는 다릅니다.</h2>
+          <p className="eyebrow">CONNECTION OPTIONS · UTC {support.verified_at.slice(0, 10)}</p>
+          <h2>사용 환경에 맞는<br />연결 방식을 고르세요.</h2>
         </div>
-        <p>사용 중인 화면을 먼저 고르세요. 가능한 기능과 호스트가 제공하지 않는 기능을 구분해 가장 짧은 설치 경로를 안내합니다.</p>
+        <p>Chat, Work, CLI마다 MCP, Skill, Hook 지원 범위가 다릅니다. 현재 사용하는 환경만 확인하세요.</p>
       </div>
-      <div className="surface-provider-list">
+      <div className={`surface-provider-list${compact ? "" : " is-landing-summary"}`}>
         {support.providers.map((provider) => (
           <section className={`surface-provider is-${provider.id}`} key={provider.id} aria-labelledby={`surface-provider-${provider.id}`}>
             <header className="surface-provider-heading">
@@ -32,7 +32,7 @@ export function SurfaceCapabilityGuide({ compact = false }: { compact?: boolean 
               </div>
               <a href={provider.source_url} target="_blank" rel="noopener">공식 지원 기준 <UiIcon name="external-link" /></a>
             </header>
-            <div className="surface-card-grid">
+            {compact ? <div className="surface-card-grid">
               {provider.surfaces.map((surface) => (
                 <article className={`surface-card is-${surface.id}`} key={surface.id}>
                   <div className="surface-card-title">
@@ -56,7 +56,22 @@ export function SurfaceCapabilityGuide({ compact = false }: { compact?: boolean 
                   </a>
                 </article>
               ))}
-            </div>
+            </div> : <div className="surface-summary-list">
+              {provider.surfaces.map((surface) => (
+                <article className="surface-summary-card" key={surface.id}>
+                  <div className="surface-summary-copy"><h4>{surface.name}</h4><p>{surface.recommended_for}</p></div>
+                  <dl className="surface-summary-capabilities">
+                    {support.capabilities.map((capability) => {
+                      const status = surface.capabilities[capability.id as keyof typeof surface.capabilities];
+                      return <div key={capability.id}><dt>{capability.label}</dt><dd className={`is-${status}`}>{statusLabels[status]}</dd></div>;
+                    })}
+                  </dl>
+                  <a className="surface-summary-link" href={surface.connection_url} target={surface.connection_url.startsWith("http") ? "_blank" : undefined} rel={surface.connection_url.startsWith("http") ? "noopener" : undefined}>
+                    <span><small>권장 연결</small>{surface.connection}</span><UiIcon name="arrow-right" />
+                  </a>
+                </article>
+              ))}
+            </div>}
           </section>
         ))}
       </div>

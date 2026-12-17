@@ -16,8 +16,8 @@ export function ChatGuidePage({ guide }: { guide: ChatGuide }) {
   const securityDescription = `Vibe Memory는 저장·조회와 권한 관리를 담당합니다. 답변 생성, 키워드 추출, 엔티티·관계 판단은 ${guide.name}가 수행합니다. Vault는 별도 승인된 항목만 조회할 수 있습니다.`;
   return (
     <>
-      <link rel="stylesheet" href="/assets/guide.css?v=20261109-v039-4" />
-      <link rel="stylesheet" href="/assets/chat-guide.css?v=20261109-v039-4" />
+      <link rel="stylesheet" href="/assets/guide.css?v=20261111-v040-7" />
+      <link rel="stylesheet" href="/assets/chat-guide.css?v=20261128-mcp-captures" />
       <a className="skip" href="#main">본문으로 바로가기</a>
       <header className="header wrap chat-public-header">
         <a href="/" className="brand" aria-label="Vibe Memory home">
@@ -44,6 +44,20 @@ export function ChatGuidePage({ guide }: { guide: ChatGuide }) {
         <section className="chat-guide-steps" aria-labelledby="chat-steps-title">
           <div className="chat-section-heading"><p className="eyebrow">CONNECT IN FOUR STEPS</p><h2 id="chat-steps-title">터미널 없이, 대화 화면에서 연결합니다.</h2><p>API 키를 복사하지 않고 웹 로그인과 OAuth 승인으로 연결합니다.</p></div>
           <div className="chat-step-grid">{guide.steps.map((step, index) => <article key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.body}</p></article>)}</div>
+        </section>
+
+        <section className="chat-captures" aria-labelledby="chat-captures-title">
+          <div className="chat-section-heading"><p className="eyebrow">SCREEN CAPTURES</p><h2 id="chat-captures-title">실제 연결 화면</h2><p>설정 메뉴의 위치와 입력 흐름을 실제 서비스 화면으로 확인하세요.</p></div>
+          <div className="chat-capture-note"><p>{guide.screenshot_note}</p><a href={guide.official_docs[0].url} target="_blank" rel="noopener noreferrer">공식 연결 절차 <UiIcon name="external-link" /></a></div>
+          <div className="chat-capture-list">{guide.screenshots.map((shot, index) => (
+            <article className="chat-capture-row" key={shot.src}>
+              <div className="chat-capture-copy"><span className="chat-capture-number">0{index + 1} / 0{guide.screenshots.length}</span><h3>{shot.title}</h3><p>{shot.description}</p></div>
+              <figure>
+                <a href={shot.src} target="_blank" rel="noopener" aria-label={shot.title}><img src={shot.src} alt={shot.title} width={shot.width} height={shot.height} loading="lazy" /></a>
+                <figcaption>화면 캡처 출처: <a href={shot.source_url} target="_blank" rel="noopener noreferrer">{shot.source_name} <UiIcon name="external-link" /></a> · {shot.captured_at}<span className="chat-capture-zoom">이미지 눌러 확대</span></figcaption>
+              </figure>
+            </article>
+          ))}</div>
         </section>
 
         <section className="chat-capability-section">

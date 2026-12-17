@@ -1,0 +1,18 @@
+{
+  "vibe-memory": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 /ABSOLUTE/PATH/agent-adapters/antigravity/vibe_memory_hook.py session-start",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 /ABSOLUTE/PATH/agent-adapters/antigravity/vibe_memory_hook.py stop",
+        "timeout": 10
+      }
+    ]
+  }
+}

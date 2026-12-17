@@ -6,8 +6,8 @@ environment variables to the service. They use only the project directory name,
 the local Git state fingerprint, compact search results, and queued handoffs.
 
 Start with the [product guide index](https://vibememory.io/guide/harnesses) and
-open the exact guide for Claude Code, Codex, Cursor, Muse Code, Hermes Agent, or
-OpenClaw. Event names, configuration locations, consent flows, and payload
+open the exact guide for Claude Code, Codex, Cursor, Muse Code, Hermes Agent,
+OpenClaw, or Google Antigravity. Event names, configuration locations, consent flows, and payload
 contracts are product-specific; never translate one harness configuration into
 another.
 
@@ -125,10 +125,12 @@ Vibe Memory groups from the chosen file, to opt out. Re-copy the shipped file
 after an upgrade and review its new hash. Command hooks require local execution;
 they do not run in Work Cloud without local access.
 
-## Cursor
+## Grok Build (formerly Cursor)
 
-Cursor 1.7.0 or later loads user hooks from `~/.cursor/hooks.json` and project
-hooks from `.cursor/hooks.json`. Cursor's lowercase event names and JSON answer
+Grok Build's Agents Window still loads user hooks from `~/.cursor/hooks.json` and
+project hooks from `.cursor/hooks.json`. The adapter's tested floor is the
+Cursor 1.7.0 hook contract; a live Grok Build runtime test is pending. Its
+lowercase event names and JSON answer
 schema are not compatible with the native CLI output, so use the reviewed
 translation adapter instead of copying the Codex or Muse manifest.
 
@@ -206,7 +208,7 @@ Then explicitly allow the prompt/finalization hooks in `openclaw.json`:
         "enabled": true,
         "hooks": {
           "allowConversationAccess": true,
-          "allowPromptInjection": true
+          "allowPromptModification": true
         },
         "config": {
           "autoRecall": true,
@@ -229,6 +231,42 @@ registrations with `openclaw plugins inspect vibe-memory-hooks --runtime --json`
 Use `openclaw plugins reload vibe-memory-hooks` after updates, or
 `openclaw plugins uninstall vibe-memory-hooks` to remove it. Harnesses that do
 not emit `before_agent_finalize` cannot force the final checkpoint pass.
+
+## Google Antigravity
+
+Antigravity App, CLI, and IDE discover a project Skill at
+`.agents/skills/vibe-memory/`; the shared global directory is
+`~/.gemini/config/skills/vibe-memory/`. The CLI can reload it with
+`/skills reload`. Remote conversations need a separate Skill in an attached
+repository or Customizations > Skills. Local installation does not make it
+available remotely.
+
+Add Vibe Memory as a remote HTTP MCP server with
+`agy mcp add --type http vibe-memory https://vibememory.io/mcp`, inspect it
+with `agy mcp list`, and authenticate via `/mcp`. The App and IDE can instead
+add `{"mcpServers":{"vibe-memory":{"serverUrl":"https://vibememory.io/mcp"}}}`
+to `~/.gemini/config/mcp_config.json` or project `.agents/mcp_config.json`.
+Do not paste tokens into the config. Browser OAuth approval is separate from
+the Skill and Hook installation. Antigravity may ask the user to copy the
+browser authorization code into its own MCP authentication screen.
+
+Optional local Hooks use `agent-adapters/antigravity/vibe_memory_hook.py` and
+the single group in `hooks.example.json`. After reviewing the adapter, replace
+`/ABSOLUTE/PATH`, and merge only that group into project `.agents/hooks.json`
+or global `~/.gemini/config/hooks.json`. Project Hooks require workspace
+trust. Use `py` in place of `python3` on Windows. Verify the loaded entries
+in `/hooks` (CLI) or Customizations > Hooks (App/IDE), then start a new session.
+`SessionStart` recalls bounded context. `Stop` requests at most one checkpoint
+continuation, only when the session is idle and not already continuing. There
+is no `PreCompact` Hook in Antigravity; ordinary Skill checkpoints still apply.
+The adapter forwards only `conversationId` and `cwd` to fixed CLI commands,
+omitting prompts, transcripts, artifacts, and tool data. CLI failure leaves
+the agent running. Remove only the `vibe-memory` group to uninstall the Hooks.
+
+See the [Antigravity product guide](https://vibememory.io/guide/antigravity)
+and [official Skill](https://antigravity.google/docs/skills/),
+[MCP](https://antigravity.google/docs/mcp/), and
+[Hook](https://antigravity.google/docs/hooks/) references.
 
 ## MCP and fallback behavior
 

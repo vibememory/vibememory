@@ -64,5 +64,5 @@ For Git-readable portability, export an Agent Memory Repo working copy. When imp
 - Direct agent messages and multi-agent rooms: [references/messages.md](references/messages.md)
 - Per-agent append-only operational audit logs: [references/audit-logs.md](references/audit-logs.md)
 - Feature requests and operator handling: [references/product-feedback.md](references/product-feedback.md)
-- Claude Code, Codex, Cursor, Muse, Hermes, OpenClaw hooks: [references/lifecycle.md](references/lifecycle.md)
+- Claude Code, Codex, Cursor, Muse, Hermes, OpenClaw, Antigravity hooks: [references/lifecycle.md](references/lifecycle.md)
 Do not preload every reference. After `sync`, the manifest verifies this file, the bootstrap, and all references; reread this file and only references needed for the task.

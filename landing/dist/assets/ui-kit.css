@@ -14,7 +14,7 @@ body.ui-layer-open{overflow:hidden}
 .ui-modal>form,.ui-modal>.ui-modal-shell{max-height:min(88dvh,760px);overflow:auto;padding:28px}
 .ui-modal--compact{width:min(440px,calc(100% - 32px))}
 .ui-confirm-icon{width:42px;height:42px;display:grid;place-items:center;margin-bottom:18px;border-radius:13px;background:#eef3ff;color:#315bfb;font-size:20px;font-weight:700}
-.ui-confirm-message{margin:0;color:#68758b;font-size:13px;line-height:1.75;white-space:pre-line}
+.ui-confirm-message{margin:0;color:#68758b;font-size:16px;line-height:1.75;white-space:pre-line}
 .ui-modal[data-tone="danger"] .ui-confirm-icon{background:#fff0f2;color:#bd4055}
 .ui-modal[data-tone="danger"] #confirm-submit{background:#bd4055;box-shadow:none}
 
@@ -30,10 +30,10 @@ body.ui-layer-open{overflow:hidden}
 .ui-choice-input:checked+.ui-choice-control{border-color:#315bfb;background:#315bfb;color:#fff;box-shadow:0 4px 10px rgba(49,91,251,.24)}
 .ui-choice-input:focus-visible+.ui-choice-control{outline:3px solid rgba(49,91,251,.18);outline-offset:2px}
 .ui-choice-copy{display:block;min-width:0}
-.ui-choice-eyebrow{display:block;margin:0 0 5px;color:#9b7425;font:8px var(--mono,monospace);letter-spacing:.75px;text-transform:uppercase}
-.ui-choice-copy strong{display:block;color:#354158;font-size:12px;line-height:1.45}
-.ui-choice-copy small{display:block;margin-top:5px;color:#78849a;font-size:10px;line-height:1.65}
-.ui-choice-state{align-self:center;padding:5px 8px;border:1px solid #e0d4b4;border-radius:99px;background:#fffdf7;color:#987329;font-size:9px;white-space:nowrap}
+.ui-choice-eyebrow{display:block;margin:0 0 5px;color:#9b7425;font:12px var(--mono,monospace);letter-spacing:.75px;text-transform:uppercase}
+.ui-choice-copy strong{display:block;color:#354158;font-size:15px;line-height:1.45}
+.ui-choice-copy small{display:block;margin-top:5px;color:#78849a;font-size:13px;line-height:1.65}
+.ui-choice-state{align-self:center;padding:5px 8px;border:1px solid #e0d4b4;border-radius:99px;background:#fffdf7;color:#987329;font-size:13px;white-space:nowrap}
 .ui-choice-state:after{content:"선택 안 함"}
 .ui-choice-input:checked~.ui-choice-state{border-color:#cad5f7;background:#eef3ff;color:#315bfb}
 .ui-choice-input:checked~.ui-choice-state:after{content:"허용됨"}
@@ -46,7 +46,7 @@ body.ui-layer-open{overflow:hidden}
 .ui-flyout[hidden]{display:none}
 .ui-flyout-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:28px 30px 23px;border-bottom:1px solid #ebedf2;background:linear-gradient(180deg,#fff,#fbfcff)}
 .ui-flyout-header h2{margin:0;color:#202a3e;font-size:22px;line-height:1.4;letter-spacing:-.65px}
-.ui-flyout-kicker{margin:0 0 7px;color:#315bfb;font:9px var(--mono,monospace);letter-spacing:1.1px}
+.ui-flyout-kicker{margin:0 0 7px;color:#315bfb;font:13px var(--mono,monospace);letter-spacing:1.1px}
 .ui-icon-button{width:36px;height:36px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #e2e6ee;border-radius:10px;background:#fff;color:#6d788b;font-size:22px;line-height:1;transition:border-color .15s,background .15s,color .15s}
 .ui-modal .ui-icon-button,.ui-flyout .ui-icon-button{border:1px solid #e2e6ee;background:#fff;font-size:22px;line-height:1}
 .ui-icon-button:hover{border-color:#cbd5e8;background:#f7f9ff;color:#315bfb}

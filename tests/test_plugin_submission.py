@@ -25,8 +25,6 @@ def test_submission_source_is_valid_with_explicit_external_blockers(tmp_path):
     assert payload["errors"] == []
     assert payload["ready"] is False
     assert {item["code"] for item in payload["blockers"]} == {
-        "privacyPolicyURL",
-        "termsOfServiceURL",
         "demo_recording_url",
         "reviewer_access",
         "portal_identity",
@@ -38,5 +36,5 @@ def test_submission_archive_is_refused_until_external_gates_are_complete(tmp_pat
     archive = tmp_path / "plugin.zip"
     result = run_checker("--archive", str(archive))
     assert result.returncode == 1
-    assert "BLOCKED 6 public-submission prerequisite" in result.stdout
+    assert "BLOCKED 4 public-submission prerequisite" in result.stdout
     assert not archive.exists()

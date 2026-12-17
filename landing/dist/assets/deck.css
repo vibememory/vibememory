@@ -1,0 +1,263 @@
+/* Progressive landing-page deck. Without deck.js the page remains a normal document. */
+html.vm-deck-mode,
+html.vm-deck-mode body{
+  height:100%;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+.landing-page.is-deck{
+  position:relative;
+  height:100dvh;
+  overflow:hidden;
+}
+.landing-page.is-deck .header{
+  height:88px;
+}
+.landing-page.is-deck .presentation-slide:not(.is-active),
+.landing-page.is-deck .footer{
+  display:none!important;
+}
+.landing-page.is-deck .presentation-slide.is-active{
+  box-sizing:border-box;
+  width:min(1320px,calc(100% - 56px));
+  height:calc(100dvh - 112px);
+  min-height:0;
+  max-height:none;
+  margin:12px auto 0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#aab2c1 transparent;
+  animation:deck-enter-next .38s cubic-bezier(.22,.8,.32,1) both;
+}
+.landing-page.is-deck[data-deck-direction="previous"] .presentation-slide.is-active{
+  animation-name:deck-enter-previous;
+}
+.landing-page.is-deck .presentation-slide.is-active::-webkit-scrollbar{width:6px}
+.landing-page.is-deck .presentation-slide.is-active::-webkit-scrollbar-thumb{border-radius:999px;background:#aab2c1}
+@keyframes deck-enter-next{
+  from{opacity:0;transform:translate3d(34px,0,0) scale(.992)}
+  to{opacity:1;transform:none}
+}
+@keyframes deck-enter-previous{
+  from{opacity:0;transform:translate3d(-34px,0,0) scale(.992)}
+  to{opacity:1;transform:none}
+}
+
+.deck-controls{
+  --deck-progress:9.09%;
+  position:fixed;
+  z-index:80;
+  right:max(30px,calc((100vw - 1320px)/2 + 24px));
+  bottom:29px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:7px;
+  overflow:hidden;
+  border:1px solid rgba(190,197,210,.9);
+  border-radius:999px;
+  background:rgba(255,255,255,.91);
+  box-shadow:0 14px 36px rgba(20,28,44,.16);
+  backdrop-filter:blur(18px);
+}
+.deck-controls::before{
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:0;
+  left:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--blue) var(--deck-progress),rgba(131,142,161,.18) var(--deck-progress));
+  transition:background .3s ease;
+}
+.deck-control{
+  display:grid;
+  width:38px;
+  height:38px;
+  place-items:center;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:#26354d;
+  cursor:pointer;
+  transition:background .16s,color .16s,transform .16s;
+}
+.deck-control:hover:not(:disabled){background:#edf2ff;color:var(--blue);transform:translateY(-1px)}
+.deck-control:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.deck-control:disabled{opacity:.28;cursor:not-allowed}
+.deck-control .svg-icon{width:16px;height:16px}
+.deck-fullscreen{border-left:1px solid #e0e4eb;border-radius:0 999px 999px 0}
+.deck-counter{
+  display:flex;
+  min-width:68px;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:#8a94a5;
+  font:600 13px/1 var(--mono);
+  letter-spacing:.8px;
+}
+.deck-counter strong{color:#18243a;font-size:15px}
+.deck-counter i{width:18px;height:1px;background:#c9cfda}
+
+.deck-overview[hidden]{display:none}
+.deck-overview{
+  position:fixed;
+  z-index:90;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+.deck-overview-backdrop{
+  position:absolute;
+  inset:0;
+  border:0;
+  background:rgba(10,14,23,.58);
+  backdrop-filter:blur(9px);
+  cursor:default;
+}
+.deck-overview-panel{
+  position:relative;
+  width:min(820px,100%);
+  max-height:min(720px,calc(100dvh - 48px));
+  overflow:auto;
+  border:1px solid #d9dee8;
+  border-radius:16px;
+  background:#f8f9fc;
+  box-shadow:0 32px 90px rgba(5,11,24,.28);
+}
+.deck-overview-panel>header{
+  position:sticky;
+  z-index:2;
+  top:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:24px 26px 20px;
+  border-bottom:1px solid #e0e4eb;
+  background:rgba(248,249,252,.94);
+  backdrop-filter:blur(14px);
+}
+.deck-overview-panel>header p{margin:0 0 7px;color:#758198;font:700 13px/1 var(--mono);letter-spacing:1.3px}
+.deck-overview-panel>header h2{margin:0;color:#172238;font-size:24px;letter-spacing:-.7px}
+.deck-overview-close{
+  display:grid;
+  width:40px;
+  height:40px;
+  place-items:center;
+  padding:0;
+  border:1px solid #d8dde7;
+  border-radius:50%;
+  background:#fff;
+  color:#526078;
+  cursor:pointer;
+}
+.deck-overview-close .svg-icon{width:16px;height:16px}
+.deck-overview-list{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  padding:20px 22px 22px;
+}
+.deck-overview-item{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  min-height:68px;
+  align-items:center;
+  gap:12px;
+  padding:14px 15px;
+  border:1px solid #dfe3eb;
+  border-radius:8px;
+  background:#fff;
+  color:#26334a;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .16s,box-shadow .16s,transform .16s;
+}
+.deck-overview-item:hover{border-color:#9db3ef;box-shadow:0 8px 20px rgba(38,69,143,.09);transform:translateY(-1px)}
+.deck-overview-item.is-active{border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
+.deck-overview-item>span{color:#7d899c;font:700 13px/1 var(--mono)}
+.deck-overview-item>strong{overflow:hidden;font:700 14px/1.3 var(--mono);letter-spacing:.4px;text-overflow:ellipsis;white-space:nowrap}
+.deck-overview-item>.svg-icon{width:13px;height:13px;color:var(--blue)}
+.deck-overview-panel>footer{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 20px;
+  padding:18px 26px 22px;
+  border-top:1px solid #e0e4eb;
+  color:#627089;
+  font-size:15px;
+}
+.deck-overview-panel>footer a{display:inline-flex;align-items:center;gap:5px}
+.deck-overview-panel>footer .svg-icon{width:12px;height:12px}
+
+html[data-theme="dark"] .deck-controls{
+  border-color:#3b3b40;
+  background:rgba(27,27,30,.93);
+  box-shadow:0 16px 42px rgba(0,0,0,.42);
+}
+html[data-theme="dark"] .deck-control{color:#d4d8e1}
+html[data-theme="dark"] .deck-control:hover:not(:disabled){background:#263451;color:#82a6ff}
+html[data-theme="dark"] .deck-fullscreen{border-color:#3b3b40}
+html[data-theme="dark"] .deck-counter{color:#7e838e}
+html[data-theme="dark"] .deck-counter strong{color:#f1f2f5}
+html[data-theme="dark"] .deck-counter i{background:#505058}
+html[data-theme="dark"] .deck-overview-panel{border-color:#3a3a3f;background:#1b1b1e}
+html[data-theme="dark"] .deck-overview-panel>header{border-color:#36363b;background:rgba(27,27,30,.95)}
+html[data-theme="dark"] .deck-overview-panel>header p{color:#8d929d}
+html[data-theme="dark"] .deck-overview-panel>header h2{color:#f4f5f7}
+html[data-theme="dark"] .deck-overview-close{border-color:#414148;background:#252529;color:#d8dbe2}
+html[data-theme="dark"] .deck-overview-item{border-color:#35353a;background:#222225;color:#e7e9ee}
+html[data-theme="dark"] .deck-overview-item:hover{border-color:#526aa3}
+html[data-theme="dark"] .deck-overview-item.is-active{border-color:#5d87ef}
+html[data-theme="dark"] .deck-overview-panel>footer{border-color:#36363b;color:#aeb3bf}
+
+@media(max-width:1100px){
+  .landing-page.is-deck .presentation-slide.is-active{height:calc(100dvh - 104px)}
+  .deck-overview-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .landing-page.is-deck .header{height:76px}
+  .landing-page.is-deck .presentation-slide.is-active{
+    width:100%;
+    height:calc(100dvh - 76px);
+    margin:0;
+    padding-bottom:104px;
+    border-radius:0;
+  }
+  .deck-controls{
+    right:50%;
+    bottom:max(12px,env(safe-area-inset-bottom));
+    transform:translateX(50%);
+  }
+  .deck-fullscreen{display:none}
+  .deck-overview{padding:12px}
+  .deck-overview-panel{max-height:calc(100dvh - 24px);border-radius:13px}
+  .deck-overview-list{grid-template-columns:1fr;padding:14px}
+  .deck-overview-panel>header{padding:20px 18px 16px}
+  .deck-overview-panel>footer{padding:16px 18px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .landing-page.is-deck .presentation-slide.is-active{animation:none}
+  .deck-control,.deck-overview-item{transition:none}
+}
+
+/* Keep the slide footer and floating controls clear of readable content. */
+@media(min-width:721px){
+  .landing-page.is-deck .presentation-slide.is-active{padding-bottom:100px}
+}
+@media(max-width:360px){
+  .landing-page.is-deck .header{height:110px}
+  .landing-page.is-deck .presentation-slide.is-active{height:calc(100dvh - 110px)}
+}
+
+/* Overflowing slides must start at their first line instead of centering above the scroll origin. */
+.landing-page.is-deck .how-section.presentation-slide,
+.landing-page.is-deck .playground-section > .presentation-slide {
+  justify-content: safe center;
+}
+.landing-page.is-deck .start-section.presentation-slide { align-items: safe center; }

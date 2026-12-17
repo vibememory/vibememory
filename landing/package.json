@@ -9,12 +9,13 @@
     "typecheck": "tsc --noEmit",
     "prebuild": "python3 scripts/package_vendor.py",
     "build": "next build && python3 scripts/finalize_next_build.py",
-    "test:i18n": "node --test tests/i18n-runtime.test.mjs",
+    "test:i18n": "node --test tests/i18n-runtime.test.mjs tests/localized-pages.test.mjs",
+    "test:deck": "node --test tests/deck-runtime.test.mjs",
     "test:theme": "node --test tests/theme-runtime.test.mjs",
     "test:compat": "node --test tests/skill-manifest-compat.test.mjs",
     "test:security": "node --test tests/security-boundary.test.mjs",
     "test:seo": "node --test tests/seo-output.test.mjs",
-    "check": "npm run typecheck && npm run test:i18n && npm run test:theme && npm run test:compat && npm run test:security && npm run build && npm run test:seo && node --check public/assets/theme-init.js && node --check public/assets/theme.js && node --check public/assets/i18n.js && node --check public/assets/install-prompt.js && node --check public/assets/app.js && node --check public/assets/login.js && node --check public/assets/connect.js && node --check public/assets/capture.js && node --check public/assets/ui-kit.js && node --check public/assets/console.js && node --check public/assets/admin.js && node --check src/worker.js && wrangler deploy --dry-run",
+    "check": "npm run typecheck && npm run test:i18n && npm run test:deck && npm run test:theme && npm run test:compat && npm run test:security && npm run build && npm run test:seo && node --check public/assets/theme-init.js && node --check public/assets/theme.js && node --check public/assets/localized-pages-init.js && node --check public/assets/localized-pages.js && node --check public/assets/i18n.js && node --check public/assets/deck.js && node --check public/assets/install-prompt.js && node --check public/assets/app.js && node --check public/assets/login.js && node --check public/assets/connect.js && node --check public/assets/capture.js && node --check public/assets/ui-kit.js && node --check public/assets/console.js && node --check public/assets/admin.js && node --check src/worker.js && wrangler deploy --dry-run",
     "deploy": "npm run check && wrangler deploy"
   },
   "dependencies": {
@@ -22,7 +23,7 @@
     "@fontsource-variable/noto-sans-sc": "^5.3.1",
     "@fontsource/noto-sans-thai": "^5.3.0",
     "cytoscape": "^3.34.4",
-    "next": "^16.0.0",
+    "next": "^16.4.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

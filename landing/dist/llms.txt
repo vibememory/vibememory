@@ -15,11 +15,14 @@ License: MIT
 - Claude chat guide: https://vibememory.io/guide/claude
 - Claude Code guide: https://vibememory.io/guide/claude-code
 - OpenAI Codex guide: https://vibememory.io/guide/codex
-- Cursor guide: https://vibememory.io/guide/cursor
+- Grok Build (formerly Cursor) guide: https://vibememory.io/guide/cursor
 - Muse Code guide: https://vibememory.io/guide/muse-code
 - Hermes Agent guide: https://vibememory.io/guide/hermes
 - OpenClaw guide: https://vibememory.io/guide/openclaw
+- Google Antigravity guide: https://vibememory.io/guide/antigravity
 - Support: https://vibememory.io/support
+- Hosted-service privacy policy: https://vibememory.io/privacy
+- Hosted-service terms: https://vibememory.io/terms
 - OpenAPI schema: https://vibememory.io/openapi.json
 - Live Skill: https://vibememory.io/skills/vibe-memory/SKILL.md
 - Skill manifest: https://vibememory.io/skills/vibe-memory/manifest.json
@@ -36,6 +39,6 @@ License: MIT
 ## Integrations
 
 - Remote MCP endpoint: https://vibememory.io/mcp
-- Native Rust CLI and Skill workflows support Claude Code, Codex, Cursor, Muse Code, OpenClaw, and Hermes.
+- Native Rust CLI and Skill workflows support Claude Code, Codex, Grok Build (formerly Cursor), Muse Code, OpenClaw, Hermes, and Antigravity.
 - ChatGPT Work and Claude can connect through MCP.
 - Self-hosting is documented in the GitHub repository.

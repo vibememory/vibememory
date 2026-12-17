@@ -40,7 +40,7 @@
     document.documentElement.dataset.theme = next;
     document.documentElement.style.colorScheme = next;
     document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
-      meta.setAttribute('content', next === 'dark' ? '#0b1020' : '#f8f9fc');
+      meta.setAttribute('content', next === 'dark' ? '#121212' : '#f8f9fc');
     });
     updateControls(next);
     if (emit) window.dispatchEvent(new CustomEvent('vm-theme-change', {detail:{theme:next}}));

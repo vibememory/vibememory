@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { I18nHydrator } from "@/components/I18nHydrator";
 
-const assetVersion = "20261109-v039-4";
+const assetVersion = "20261202-ui-1";
 
 const siteDescription =
-  "Claude Code, Codex, Cursor 등 여러 AI 에이전트가 기억과 관계를 공유하도록 연결하는 오픈소스 메모리 레이어입니다. MCP, Skill, Rust CLI와 self-hosting을 지원합니다.";
+  "Claude Code, Codex, Grok Build 등 여러 AI 에이전트가 기억과 관계를 공유하도록 연결하는 오픈소스 메모리 레이어입니다. MCP, Skill, Rust CLI와 self-hosting을 지원합니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vibememory.io"),
@@ -55,22 +55,22 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Vibe Memory",
     locale: "ko_KR",
-    title: "Vibe Memory — One memory, every agent",
+    title: "Vibe Memory — Shared state across AI agents",
     description: siteDescription,
     images: [
       {
-        url: "/assets/og-vibe-memory-v2.png",
+        url: "/assets/og-vibe-memory-v3.png",
         width: 1200,
         height: 630,
-        alt: "Vibe Memory — One memory, every agent",
+        alt: "Decisions, evidence, and next actions shared across AI agents",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vibe Memory — One memory, every agent",
+    title: "Vibe Memory — Shared state across AI agents",
     description: siteDescription,
-    images: ["/assets/og-vibe-memory-v2.png"],
+    images: ["/assets/og-vibe-memory-v3.png"],
   },
   other: {
     "mobile-web-app-capable": "yes",
@@ -82,7 +82,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f8f9fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1020" },
+    { media: "(prefers-color-scheme: dark)", color: "#121212" },
   ],
 };
 
@@ -100,6 +100,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <link rel="stylesheet" href={`/assets/theme.css?v=${assetVersion}`} />
         <link rel="stylesheet" href={`/assets/product-ui.css?v=${assetVersion}`} />
         <script src={`/assets/theme.js?v=${assetVersion}`} defer />
+        <script src={`/assets/localized-pages-init.js?v=${assetVersion}`} defer />
         <script src={`/assets/i18n.js?v=${assetVersion}`} defer />
         <script src={`/assets/install-prompt.js?v=${assetVersion}`} defer />
       </head>

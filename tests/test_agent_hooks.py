@@ -10,6 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 HERMES_ADAPTER = ROOT / "agent-adapters/hermes/vibe_memory_hook.py"
 CURSOR_ADAPTER = ROOT / "agent-adapters/cursor/vibe_memory_hook.py"
+ANTIGRAVITY_ADAPTER = ROOT / "agent-adapters/antigravity/vibe_memory_hook.py"
 
 
 def make_fake_cli(tmp_path: Path) -> tuple[Path, Path]:
@@ -60,6 +61,69 @@ def run_cursor(event: str, payload: dict, env: dict) -> tuple[dict, subprocess.C
         check=False,
     )
     return json.loads(completed.stdout), completed
+
+
+def run_antigravity(event: str, payload: dict, env: dict) -> tuple[dict, subprocess.CompletedProcess]:
+    completed = subprocess.run(
+        [sys.executable, str(ANTIGRAVITY_ADAPTER), event],
+        input=json.dumps(payload),
+        text=True,
+        capture_output=True,
+        env=env,
+        check=False,
+    )
+    return json.loads(completed.stdout), completed
+
+
+def test_antigravity_adapter_recalls_once_and_minimizes_payload(tmp_path):
+    executable, capture = make_fake_cli(tmp_path)
+    env = {**os.environ, "VIBE_MEMORY_CLI": str(executable), "FAKE_VIBE_MEMORY_CAPTURE": str(capture)}
+    payload = {
+        "conversationId": "agy-session-1",
+        "cwd": str(tmp_path),
+        "fullyIdle": True,
+        "continuationActive": False,
+        "executionNum": 0,
+        "terminationReason": "NO_TOOL_CALL",
+        "lastUserInput": "must not be forwarded",
+        "transcriptPath": "/private/transcript.jsonl",
+        "artifactDirectoryPath": "/private/artifacts",
+    }
+
+    recalled, start = run_antigravity("session-start", payload, env)
+    assert start.returncode == 0
+    assert "recalled context" in recalled["injectSteps"][0]["systemMessage"]["systemMessage"]
+    checkpoint, stop = run_antigravity("stop", payload, env)
+    assert stop.returncode == 0
+    assert checkpoint == {"decision": "continue", "reason": "checkpoint instruction"}
+    again, _ = run_antigravity("stop", {**payload, "continuationActive": True, "executionNum": 1}, env)
+    assert again == {"decision": ""}
+    calls = [json.loads(line) for line in capture.read_text().splitlines()]
+    assert [call["args"] for call in calls] == [["hook", "session-start"], ["hook", "stop"]]
+    assert all(set(call["payload"]) == {"session_id", "cwd", "source", "stop_hook_active"} for call in calls)
+    assert "must not be forwarded" not in json.dumps(calls)
+    assert "transcript" not in json.dumps(calls)
+    assert "artifacts" not in json.dumps(calls)
+
+
+def test_antigravity_hook_manifest_and_failure_behavior(tmp_path):
+    manifest = json.loads((ROOT / "agent-adapters/antigravity/hooks.example.json").read_text())
+    group = manifest["vibe-memory"]
+    assert set(group) == {"SessionStart", "Stop"}
+    for hook in group.values():
+        assert hook[0]["type"] == "command"
+        assert hook[0]["timeout"] <= 10
+
+    env = {**os.environ, "VIBE_MEMORY_CLI": str(tmp_path / "missing")}
+    base = {"conversationId": "agy-session-2", "workspacePaths": [str(tmp_path)]}
+    failed, completed = run_antigravity("session-start", base, env)
+    assert completed.returncode == 0
+    assert failed == {}
+    stopped, completed = run_antigravity("stop", {**base, "fullyIdle": True}, env)
+    assert completed.returncode == 0
+    assert stopped == {"decision": ""}
+    skipped, _ = run_antigravity("stop", {**base, "fullyIdle": False}, env)
+    assert skipped == {"decision": ""}
 
 
 def test_codex_hooks_use_only_fixed_cli_commands():

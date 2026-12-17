@@ -17,6 +17,8 @@ def test_chatgpt_work_plugin_package():
     interface = manifest["extensions"]["com.openai"]["interface"]
     assert interface["developerName"] == "SEOKSONG SONG"
     assert interface["supportURL"] == "https://vibememory.io/support"
+    assert interface["privacyPolicyURL"] == "https://vibememory.io/privacy"
+    assert interface["termsOfServiceURL"] == "https://vibememory.io/terms"
     assert interface["logo"].endswith(".png")
     assert (PLUGIN / interface["logo"]).is_file()
     cases = manifest["extensions"]["com.openai"]["review"]["test_cases"]

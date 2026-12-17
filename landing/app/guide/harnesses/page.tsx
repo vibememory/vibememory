@@ -4,7 +4,7 @@ import { PublicHeaderControls } from "@/components/PublicHeaderControls";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import guides from "@/data/harness-guides.json";
 
-const description = "Claude Code, Codex, Cursor, Muse Code, Hermes Agent, OpenClaw에 Vibe Memory를 연결하는 제품별 설치 가이드입니다.";
+const description = "Claude Code, Codex, Grok Build(구 Cursor), Muse Code, Hermes Agent, OpenClaw, Antigravity에 Vibe Memory를 연결하는 제품별 설치 가이드입니다.";
 
 export const metadata: Metadata = {
   title: "에이전트 하네스별 연결 가이드",
@@ -31,7 +31,7 @@ export default function HarnessesGuideIndex() {
     <>
       <SeoJsonLd data={jsonLd} />
       <link rel="stylesheet" href="/assets/guide.css?v=20261109-v039-3" />
-      <link rel="stylesheet" href="/assets/harness-guide.css?v=20261109-v039-3" />
+      <link rel="stylesheet" href="/assets/harness-guide.css?v=20261111-v040-7" />
       <a className="skip" href="#main">본문으로 바로가기</a>
       <header className="header wrap">
         <a href="/" className="brand" aria-label="Vibe Memory home">

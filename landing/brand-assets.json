@@ -30,5 +30,13 @@
     "asset_url": "https://web-assets.nousresearch.com/marketing/70c3cd5c7fbf51b0b8abc6bee33b53a080813330/assets/hermes-agent/icon.png",
     "sha256": "5fbced606189c9bfc2925a16f8903333041cabbf1f8699fe9fe9b3e24504048f",
     "retrieved_at": "2026-10-29T00:22:19.012680+00:00"
+  },
+  {
+    "name": "antigravity",
+    "file": "assets/brands/antigravity.png",
+    "source_page": "https://antigravity.google/docs/mcp/",
+    "asset_url": "https://antigravity.google/assets/image/brand/antigravity-icon__full-color.png",
+    "sha256": "e0cd08ccd10cd8d08ccf0ba449823ee88495825c0841619618100d3ab089f51e",
+    "retrieved_at": "2026-12-17T03:56:26+00:00"
   }
 ]

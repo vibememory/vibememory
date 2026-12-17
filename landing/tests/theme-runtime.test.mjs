@@ -71,7 +71,7 @@ windowListeners.get('vm-react-hydrated')();
 test('the blocking initializer follows the system theme before mounting a toggle', () => {
   assert.equal(document.documentElement.dataset.theme, 'dark');
   assert.equal(document.documentElement.style.colorScheme, 'dark');
-  assert.equal(themeMeta.content, '#0b1020');
+  assert.equal(themeMeta.content, '#121212');
   assert.equal(controls.length, 1);
   assert.equal(controls[0].getAttribute('aria-label'), '라이트 모드로 전환');
   assert.equal(controls[0].getAttribute('aria-pressed'), 'true');
@@ -102,4 +102,38 @@ test('system mode can be restored and follows preference changes', () => {
 test('invalid explicit themes are rejected', () => {
   assert.equal(window.vmTheme.set('sepia'), false);
   assert.equal(window.vmTheme.current(), 'light');
+});
+
+test('dark surfaces use a neutral charcoal palette while blue remains the accent', () => {
+  const themeCss = fs.readFileSync(new URL('../public/assets/theme.css', import.meta.url), 'utf8');
+  const productCss = fs.readFileSync(new URL('../public/assets/product-ui.css', import.meta.url), 'utf8');
+  assert.match(themeCss, /--vm-theme-bg:\s*#121212/);
+  assert.match(themeCss, /--vm-theme-surface:\s*#1c1c1c/);
+  assert.match(themeCss, /--vm-theme-line:\s*#333333/);
+  assert.match(themeCss, /--blue:\s*#315bfb/);
+  assert.match(themeCss, /--vm-theme-accent:\s*#5f7cf6/);
+  assert.match(productCss, /--tool-page:\s*#151515/);
+  assert.match(productCss, /--tool-surface:\s*#1c1c1c/);
+  assert.match(productCss, /--tool-blue:\s*#5f7cf6/);
+  assert.match(productCss, /\.mcp-connect-actions \.button:not\(\.primary\)\s*\{[^}]*background:\s*var\(--tool-surface-soft\)/s);
+  assert.match(themeCss, /html\[data-theme="dark"\] \.handoff-service\s*\{[^}]*background:\s*var\(--vm-theme-surface\)/s);
+  assert.doesNotMatch(themeCss, /html\[data-theme="dark"\] \.handoff-service\s*\{[^}]*background:\s*linear-gradient/s);
+  assert.match(themeCss, /html\[data-theme="dark"\] \.agent-guide-directory-card\s*\{[^}]*background:\s*var\(--vm-theme-surface\)/s);
+  assert.doesNotMatch(themeCss, /--vm-theme-bg:\s*#0b101b/);
+});
+
+test('landing graph core labels remain centered when they wrap', () => {
+  const styleCss = fs.readFileSync(new URL('../public/assets/style.css', import.meta.url), 'utf8');
+  assert.match(styleCss, /\.landing-page \.memory-core>span\s*\{[^}]*line-height:\s*1\.25[^}]*text-wrap:\s*balance/s);
+  assert.match(styleCss, /\.landing-page \.memory-core strong,[\s\S]*?\.landing-page \.memory-core>span\s*\{[^}]*width:\s*100%[^}]*text-align:\s*center/s);
+});
+
+test('landing content is composed as numbered presentation frames', () => {
+  const template = fs.readFileSync(new URL('../templates/index.html', import.meta.url), 'utf8');
+  const styleCss = fs.readFileSync(new URL('../public/assets/style.css', import.meta.url), 'utf8');
+  const sourceSlides = [...template.matchAll(/data-slide="(\d{2})"/g)].map(match => match[1]);
+  assert.deepEqual(sourceSlides, ['01', '02', '03', '04', '05', '06', '07', '08', '09']);
+  assert.match(styleCss, /\.landing-page \.presentation-slide\s*\{[^}]*min-height:min\(760px,calc\(100svh - 112px\)\)[^}]*border-top:5px solid var\(--blue\)/s);
+  assert.match(styleCss, /@media\(max-width:720px\)[\s\S]*?\.landing-page \.presentation-slide\s*\{[^}]*width:100%[^}]*border-radius:0[^}]*box-shadow:none/s);
+  assert.match(styleCss, /\.landing-page \.surface-provider-list\.is-landing-summary\s*\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/s);
 });

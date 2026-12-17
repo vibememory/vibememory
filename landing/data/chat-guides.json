@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_at": "2026-11-09T09:35:00Z",
+  "verified_at": "2026-11-28T07:24:44Z",
   "time_basis": "UTC",
   "mcp_url": "https://vibememory.io/mcp",
   "guides": [
@@ -19,6 +19,29 @@
         {"title": "웹에서 권한 승인", "body": "Vibe Memory 로그인 화면에서 계정과 요청 권한을 확인합니다. API 키나 비밀번호를 대화에 붙여넣지 않습니다."},
         {"title": "새 Chat 또는 Work 시작", "body": "설치 후 새 대화를 시작하고 입력창에서 @를 입력해 Vibe Memory를 선택합니다. 기존 대화에는 새 Plugin이 바로 나타나지 않을 수 있습니다."},
         {"title": "첫 요청으로 동작 확인", "body": "아래 시작 프롬프트를 붙여넣고 최근 기억 검색과 대화 체크포인트 저장을 각각 실행해 도구 호출을 확인합니다."}
+      ],
+      "screenshot_note": "ChatGPT 웹에서 직접 서버를 추가하려면 계정 권한이 필요합니다. Pro는 읽기·가져오기 도구만, Business·Enterprise/Edu는 워크스페이스 권한에 따라 쓰기 도구까지 사용할 수 있습니다. 설치 가능한 Vibe Memory Plugin이 보이면 위 설치 버튼을 사용하세요.",
+      "screenshots": [
+        {
+          "title": "ChatGPT 웹: Plugins → Add",
+          "description": "Plugins의 Add 메뉴에서 Add custom MCP server를 선택합니다.",
+          "src": "/assets/guides/chatgpt-add-menu.webp",
+          "width": 1344,
+          "height": 378,
+          "source_name": "Postmoderno",
+          "source_url": "https://postmoderno.io/blog/add-a-custom-connector-to-chatgpt",
+          "captured_at": "2026-11-24"
+        },
+        {
+          "title": "ChatGPT 웹: 서버 주소와 OAuth",
+          "description": "Server URL에 Vibe Memory MCP 주소를 입력하고 OAuth를 선택합니다. 이미지의 다른 서비스 주소는 예시입니다.",
+          "src": "/assets/guides/chatgpt-add-dialog.webp",
+          "width": 927,
+          "height": 1180,
+          "source_name": "Postmoderno",
+          "source_url": "https://postmoderno.io/blog/add-a-custom-connector-to-chatgpt",
+          "captured_at": "2026-11-24"
+        }
       ],
       "works": [
         "기억·엔티티·관계 검색과 조회",
@@ -63,6 +86,29 @@
         {"title": "인증 방식과 권한 확인", "body": "감지된 OAuth 설정을 확인하고 웹에서 Vibe Memory 로그인을 완료합니다. Team과 Enterprise에서는 조직 관리자가 먼저 커넥터를 허용해야 할 수 있습니다."},
         {"title": "대화에서 Connector 활성화", "body": "새 대화의 + 메뉴 또는 Plugins 메뉴에서 Vibe Memory를 켭니다. 커넥터는 대화별로 비활성화할 수 있습니다."},
         {"title": "첫 요청으로 동작 확인", "body": "아래 시작 프롬프트를 붙여넣고 검색과 저장을 각각 실행합니다. 도구 승인 화면에서는 이름과 입력값을 확인합니다."}
+      ],
+      "screenshot_note": "개인 계정은 Customize → Connectors에서 추가합니다. 조직 계정은 관리자가 Organization settings → Connectors에 먼저 등록해야 할 수 있습니다.",
+      "screenshots": [
+        {
+          "title": "Claude 웹: Customize → Connectors",
+          "description": "+ Add에서 Add custom connector를 선택합니다. 계정에 따라 Custom → Web으로 표시됩니다.",
+          "src": "/assets/guides/claude-add-menu.webp",
+          "width": 1387,
+          "height": 868,
+          "source_name": "C4Site",
+          "source_url": "https://c4site.com.au/ai-in-your-tools/how-ai-connects/",
+          "captured_at": "2026-10-18"
+        },
+        {
+          "title": "Claude 웹: 이름과 MCP 서버 URL",
+          "description": "이름에 Vibe Memory, MCP server URL에 https://vibememory.io/mcp를 입력하고 Continue를 누릅니다.",
+          "src": "/assets/guides/claude-add-dialog.png",
+          "width": 702,
+          "height": 625,
+          "source_name": "Qontex",
+          "source_url": "https://qontex.nl/en/handleidingen/claude/server-op-afstand",
+          "captured_at": "2026-11-16"
+        }
       ],
       "works": [
         "Claude Chat에서 기억·엔티티·관계 검색과 저장",

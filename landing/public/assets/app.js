@@ -3,10 +3,10 @@ fetch('/auth/me', {cache:'no-store', credentials:'same-origin'})
   .then(response => { if (response.ok) window.location.replace('/console'); })
   .catch(() => {});
 const descriptions = {
-  claude: 'Claude Code가 나의 개발 언어 선호를 참고하는 예시입니다.',
-  codex: 'Codex가 이전 작업의 맥락을 이어받는 예시입니다.',
-  openclaw: 'OpenClaw가 프로젝트와 연결된 기억을 찾는 예시입니다.',
-  hermes: 'Hermes가 다른 에이전트에 남긴 취향을 참고하는 예시입니다.'
+  claude: 'Claude Code가 결정과 미완료 작업을 저장한 예시입니다.',
+  codex: 'Codex가 이전 에이전트의 결정과 다음 작업을 조회한 예시입니다.',
+  openclaw: 'OpenClaw가 프로젝트와 연결된 작업 상태를 찾는 예시입니다.',
+  hermes: 'Hermes가 다른 에이전트가 남긴 정정을 조회한 예시입니다.'
 };
 for (const button of document.querySelectorAll('[data-agent]')) {
   button.addEventListener('click', () => {

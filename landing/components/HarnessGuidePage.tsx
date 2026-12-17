@@ -19,8 +19,8 @@ export function findHarnessGuide(slug: string) {
 export function HarnessGuidePage({ guide }: { guide: HarnessGuide }) {
   return (
     <>
-      <link rel="stylesheet" href="/assets/guide.css?v=20261109-v039-3" />
-      <link rel="stylesheet" href="/assets/harness-guide.css?v=20261109-v039-3" />
+      <link rel="stylesheet" href="/assets/guide.css?v=20261111-v040-7" />
+      <link rel="stylesheet" href="/assets/harness-guide.css?v=20261111-v040-7" />
       <a className="skip" href="#main">본문으로 바로가기</a>
       <header className="header wrap">
         <a href="/" className="brand" aria-label="Vibe Memory home">
@@ -51,10 +51,12 @@ export function HarnessGuidePage({ guide }: { guide: HarnessGuide }) {
             <p className="eyebrow">VERIFIED · UTC {guides.verified_at.slice(0, 10)}</p>
             <dl>
               <div><dt>최소 버전</dt><dd>{guide.minimum_version}</dd></div>
+              {"latest_version" in guide && <div><dt><span>최신 공개 버전</span><small> · {guides.version_checked_at.slice(0, 10)} UTC</small></dt><dd><a href={guide.latest_version_url} target="_blank" rel="noopener">{guide.latest_version}<UiIcon name="external-link" /></a></dd></div>}
               <div><dt>검증 환경</dt><dd>{guide.environment}</dd></div>
               <div><dt>연결 방식</dt><dd>{guide.install_method}</dd></div>
               <div><dt>SSE 필요</dt><dd>아니요</dd></div>
             </dl>
+            <p>최신 공개 버전은 릴리스 정보입니다. 어댑터의 실제 실행 검증 버전과 다를 수 있습니다.</p>
           </aside>
         </section>
 
@@ -63,7 +65,7 @@ export function HarnessGuidePage({ guide }: { guide: HarnessGuide }) {
           <div className="harness-layer-grid">
             <article><span>01</span><h3>Skill</h3><p>언제 기억을 찾고 무엇을 저장할지 에이전트에 알려주는 작업 지침입니다.</p></article>
             <article><span>02</span><h3>Remote MCP</h3><p>OAuth 웹 승인으로 기억, 문서 메타정보, 관계와 메시지 도구를 제공합니다.</p></article>
-            <article><span>03</span><h3>Lifecycle Hook</h3><p>세션 시작, 종료와 압축 시점에 CLI를 호출하는 로컬 자동화입니다.</p></article>
+            <article><span>03</span><h3>Lifecycle Hook</h3><p>제품에서 지원하는 세션 이벤트에 CLI를 호출하는 로컬 자동화입니다.</p></article>
           </div>
         </section>
 
@@ -101,7 +103,7 @@ export function HarnessGuidePage({ guide }: { guide: HarnessGuide }) {
             </section>
             <section id="hooks">
               <p className="harness-step">STEP 04</p><h2>자동 Hook 설치</h2>
-              <p>Hook은 로컬에서 프로젝트명과 Git 상태 지문만 CLI에 전달합니다. 대화 원문, 모델 응답, 파일 내용, 환경변수와 Vault 값은 전달하지 않습니다.</p>
+              <p>Hook은 로컬에서 필요한 세션 메타데이터만 CLI에 전달합니다. 대화 원문, 모델 응답, 파일 내용, 환경변수와 Vault 값은 전달하지 않습니다.</p>
               <div className="harness-config-paths"><span>어댑터</span><code>{guide.hook_adapter}</code><span>설정 위치</span><div>{guide.config_paths.map((path) => <code key={path}>{path}</code>)}</div></div>
               <div className="harness-event-map">
                 {guide.events.map((event) => <div key={event.host}><code>{event.host}</code><UiIcon name="arrow-right" /><span>{event.vibe_memory}</span></div>)}

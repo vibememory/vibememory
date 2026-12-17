@@ -6,17 +6,19 @@ const read = (path, encoding = 'utf8') => readFileSync(new URL(`../${path}`, imp
 
 test('public landing emits complete search and social metadata', () => {
   const html = read('dist/index.html');
-  assert.match(html, /<title>Vibe Memory — AI 에이전트를 위한 공유 기억 레이어<\/title>/);
+  assert.match(html, /<title>Vibe Memory — AI 에이전트용 공유 상태·기억 인프라<\/title>/);
   assert.match(html, /<meta name="description" content="[^"]+"/);
   assert.match(html, /<link rel="canonical" href="https:\/\/vibememory\.io"/);
   assert.match(html, /<meta property="og:type" content="website"/);
-  assert.match(html, /<meta property="og:image" content="https:\/\/vibememory\.io\/assets\/og-vibe-memory-v2\.png"/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/vibememory\.io\/assets\/og-vibe-memory-v3\.png"/);
   assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
   assert.match(html, /<link rel="manifest" href="\/site\.webmanifest"/);
   assert.match(html, /type="application\/ld\+json"/);
   assert.match(html, /"@type":"SoftwareApplication"/);
   assert.match(html, /"@type":"WebSite"/);
   assert.match(html, /"codeRepository":"https:\/\/github\.com\/vibememory\/vibememory"/);
+  assert.match(html, /\/assets\/deck\.css/);
+  assert.match(html, /\/assets\/deck\.js/);
   assert.doesNotMatch(html, /hreflang=/);
   assert.doesNotMatch(html, /href="\/guide\.html/);
 });
@@ -31,7 +33,7 @@ test('guide has its own canonical, metadata, and article schema', () => {
 });
 
 test('product harness guides are canonical, structured, and independently discoverable', () => {
-  const products = ['claude-code', 'codex', 'cursor', 'muse-code', 'hermes', 'openclaw'];
+  const products = ['claude-code', 'codex', 'cursor', 'muse-code', 'hermes', 'openclaw', 'antigravity'];
   const index = read('dist/guide/harnesses.html');
   assert.match(index, /<link rel="canonical" href="https:\/\/vibememory\.io\/guide\/harnesses"/);
   assert.match(index, /"@type":"CollectionPage"/);
@@ -62,6 +64,29 @@ test('support page is public, canonical, and identifies its purpose', () => {
   assert.match(html, /Vibe Memory Support/);
   assert.match(html, /GitHub Issues/);
   assert.match(html, /"@type":"ContactPage"/);
+  assert.match(html, /localized-pages\.js/);
+  for (const locale of ['ko-KR', 'en-US', 'zh-CN', 'ja-JP', 'es-ES', 'vi-VN', 'th-TH']) {
+    assert.match(html, new RegExp(locale));
+  }
+});
+
+test('hosted legal pages are public, canonical, and scoped away from self-hosting', () => {
+  const privacy = read('dist/privacy.html');
+  const terms = read('dist/terms.html');
+  assert.match(privacy, /<title>개인정보처리방침 \| Vibe Memory<\/title>/);
+  assert.match(privacy, /<link rel="canonical" href="https:\/\/vibememory\.io\/privacy"/);
+  assert.match(privacy, /HOSTED SERVICE ONLY/);
+  assert.match(privacy, /self-hosted 환경의 데이터 처리 책임/);
+  assert.match(terms, /<title>이용약관 \| Vibe Memory<\/title>/);
+  assert.match(terms, /<link rel="canonical" href="https:\/\/vibememory\.io\/terms"/);
+  assert.match(terms, /Self-hosted deployments/);
+  assert.match(terms, /Agent Runtime이 아닙니다/);
+  assert.match(privacy, /localized-pages\.js/);
+  assert.match(terms, /localized-pages\.js/);
+  for (const locale of ['ko-KR', 'en-US', 'zh-CN', 'ja-JP', 'es-ES', 'vi-VN', 'th-TH']) {
+    assert.match(privacy, new RegExp(locale));
+    assert.match(terms, new RegExp(locale));
+  }
 });
 
 test('private product routes are explicitly excluded from indexing', () => {
@@ -88,7 +113,10 @@ test('crawl discovery files expose only canonical public pages', () => {
   assert.match(sitemap, /<loc>https:\/\/vibememory\.io\/guide\/chatgpt<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/vibememory\.io\/guide\/claude<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/vibememory\.io\/guide\/openclaw<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/vibememory\.io\/guide\/antigravity<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/vibememory\.io\/support<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/vibememory\.io\/privacy<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/vibememory\.io\/terms<\/loc>/);
   assert.doesNotMatch(sitemap, /\/console/);
   assert.match(llms, /Vibe Memory does not call an LLM/);
   assert.match(llms, /Product-specific harness guides/);
@@ -98,7 +126,7 @@ test('crawl discovery files expose only canonical public pages', () => {
 });
 
 test('social image is a valid 1200 by 630 PNG', () => {
-  const image = read('dist/assets/og-vibe-memory-v2.png', null);
+  const image = read('dist/assets/og-vibe-memory-v3.png', null);
   assert.equal(image.subarray(1, 4).toString('ascii'), 'PNG');
   assert.equal(image.readUInt32BE(16), 1200);
   assert.equal(image.readUInt32BE(20), 630);
@@ -111,4 +139,6 @@ test('Cloudflare runs canonical redirects before static asset routing', () => {
   assert.match(worker, /url\.hostname === 'www\.vibememory\.io'/);
   assert.match(worker, /\['\/guide\.html', '\/guide'\]/);
   assert.match(worker, /\['\/index\.html', '\/'\]/);
+  assert.match(worker, /\['\/privacy\.html', '\/privacy'\]/);
+  assert.match(worker, /\['\/terms\.html', '\/terms'\]/);
 });

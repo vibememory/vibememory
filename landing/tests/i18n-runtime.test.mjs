@@ -73,6 +73,22 @@ test('all seven locales translate core and newly added UI labels', () => {
   assert.equal(window.vmTranslateText('일반 채팅 가이드'), 'คู่มือแชตทั่วไป');
   window.vmSetLocale('en');
   assert.equal(window.vmTranslateText('연결 화면 열기'), 'Open connection screen');
+  assert.equal(window.vmTranslateText('이전 작업을 이어받습니다.'), 'can pick up the previous work.');
+  assert.equal(window.vmTranslateText('사용 환경에 맞는'), 'Choose the connection');
+  assert.equal(window.vmTranslateText('비밀번호를 잊으셨나요?'), 'Forgot your password?');
+  assert.equal(window.vmTranslateText('감사 로그'), 'Audit log');
+  assert.equal(window.vmTranslateText('화면 설정'), 'Display settings');
+  assert.equal(window.vmTranslateText('01 · 설치 준비'), '01 · Prepare');
+  assert.equal(window.vmTranslateText('Claude Code 지원 정보'), 'Claude Code support details');
+  assert.match(window.vmTranslateText('Antigravity App·CLI·IDE에 Skill과 원격 MCP를 연결하고, 선택적으로 전용 SessionStart·Stop Hook을 사용합니다.'), /Connect Skill and remote MCP/);
+  assert.equal(window.vmTranslateText('다음 슬라이드'), 'Next slide');
+  assert.equal(window.vmTranslateText('전체 화면'), 'Full screen');
+  window.vmSetLocale('ja');
+  assert.equal(window.vmTranslateText('작업 맥락'), '作業コンテキスト');
+  assert.equal(window.vmTranslateText('새 기억'), '新しい記憶');
+  window.vmSetLocale('th');
+  assert.equal(window.vmTranslateText('연결 전에 확인하세요.'), 'ตรวจสอบก่อนเชื่อมต่อ');
+  assert.equal(window.vmTranslateText('운영 대시보드'), 'แดชบอร์ดปฏิบัติการ');
   assert.equal(window.vmSetLocale('unsupported'), false);
 });
 

@@ -13,7 +13,7 @@ uv run python scripts/check_plugin_submission.py \
   --report-json dist/plugin-readiness.json
 ```
 
-`--acknowledge-blockers` accepts only the external gaps recorded in `plugins/vibe-memory/submission-readiness.json`; ordinary validation errors still fail. A public upload ZIP is deliberately unavailable until every blocker is resolved. When the policy pages, demo, reviewer account, and portal checks are complete, remove the resolved blockers and run:
+`--acknowledge-blockers` accepts only the external gaps recorded in `plugins/vibe-memory/submission-readiness.json`; ordinary validation errors still fail. A public upload ZIP is deliberately unavailable until every blocker is resolved. When the demo, reviewer account, and portal checks are complete, remove the resolved blockers and run:
 
 ```bash
 uv run python scripts/check_plugin_submission.py \
@@ -53,6 +53,6 @@ Play back the real recording, verify readability and absence of secrets, host it
 - Intended verified publisher: `SEOKSONG SONG`; confirm the selected identity after saving in the Developer Portal.
 - Country targeting: all supported countries. The manifest uses an explicit empty `publication.countries` list; inspect the saved portal value.
 - Commerce: no payments and no purchases. Confirm the portal declaration.
-- Privacy and terms: collect the operator decisions in `docs/plugin-policy-inputs.md`, obtain review, publish each page, and inspect the live content before adding its URL.
+- Privacy and terms: the hosted-service-only pages are declared at `https://vibememory.io/privacy` and `https://vibememory.io/terms`. Inspect the deployed content and obtain qualified legal review before final submission; the pages explicitly exclude independently operated self-hosted deployments.
 - Reviewer access: provide only through secure portal fields, never the package.
 - Submission: do not mark uploaded, submitted, approved, or launched until that exact portal stage has actually completed.

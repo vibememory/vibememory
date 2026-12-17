@@ -2,7 +2,7 @@
 
 **하나의 기억을 여러 에이전트에서. 내 서버에서 직접 운영하세요.**
 
-Claude Code, Codex, OpenClaw, Hermes와 REST 요청을 보낼 수 있는 에이전트가 같은 사용자의 기억을 공유하는 서비스입니다. 앱은 LLM을 호출하지 않습니다. 추론·파일 분석·메타정보와 키워드 추출은 에이전트가 하고, 서버는 데이터 관리와 **전달받은 키워드만 로컬 임베딩**합니다.
+Claude Code, Codex, OpenClaw, Hermes, Antigravity와 REST 요청을 보낼 수 있는 에이전트가 같은 사용자의 기억을 공유하는 서비스입니다. 앱은 LLM을 호출하지 않습니다. 추론·파일 분석·메타정보와 키워드 추출은 에이전트가 하고, 서버는 데이터 관리와 **전달받은 키워드만 로컬 임베딩**합니다.
 
 ## 바로 실행
 
@@ -42,7 +42,7 @@ REST와 MCP는 현재 요청에 실제로 사용된 연결만 설명하는 결�
 
 구현체와 분리된 기록·관계·오류 JSON Schema, 최소 OpenAPI 프로파일, 호환성 변경 절차와 black-box 검증기는 [`contracts/`](contracts), [`conformance/`](conformance)에 있습니다. hosted와 self-hosted 모두 `/contracts/`에 같은 자료를 공개하며 `Vibe-Memory-Contract-Version`으로 계약 `1.0` 또는 `1.1`을 협상합니다.
 
-Claude Code·Codex·Hermes Agent·OpenClaw의 자동 불러오기와 체크포인트 Hook은 사용자가 검토하고 범위를 선택한 뒤에만 켜지는 어댑터로 제공합니다. 설치·해제와 개인정보 경계는 [Hook 가이드](docs/agent-hooks.md), 실제 검증 버전과 제한사항은 랜딩과 같은 데이터로 생성되는 [에이전트 지원표](docs/agent-support.md)를 참고하세요. 이 Hook 연동에는 SSE가 필요하지 않습니다.
+Claude Code·Codex·Hermes Agent·OpenClaw·Antigravity의 자동 불러오기와 체크포인트 Hook은 사용자가 검토하고 범위를 선택한 뒤에만 켜지는 어댑터로 제공합니다. 설치·해제와 개인정보 경계는 [Hook 가이드](docs/agent-hooks.md), 실제 검증 버전과 제한사항은 랜딩과 같은 데이터로 생성되는 [에이전트 지원표](docs/agent-support.md)를 참고하세요. 이 Hook 연동에는 SSE가 필요하지 않습니다.
 
 ## GPT·Claude 원격 MCP 연결
 

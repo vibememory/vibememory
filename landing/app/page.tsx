@@ -6,10 +6,10 @@ import { SurfaceCapabilityGuide } from "@/components/SurfaceCapabilityGuide";
 import { legacyDocument } from "@/lib/legacy";
 
 const description =
-  "Claude Code, Codex, Cursor 등 여러 AI 에이전트에 하나의 기억과 관계 그래프를 연결하세요. MCP, Skill, Rust CLI와 self-hosting을 지원하며 별도 LLM 호출 없이 동작합니다.";
+  "Claude Code, Codex, Grok Build 등 여러 AI 에이전트가 결정, 근거, 진행 상태를 저장하고 이어받도록 연결합니다. MCP, Skill, Rust CLI와 self-hosting을 지원하며 서버에서 LLM을 호출하지 않습니다.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Vibe Memory — AI 에이전트를 위한 공유 기억 레이어" },
+  title: { absolute: "Vibe Memory — AI 에이전트용 공유 상태·기억 인프라" },
   description,
   alternates: { canonical: "/" },
   openGraph: {
@@ -17,22 +17,22 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Vibe Memory",
     locale: "ko_KR",
-    title: "Vibe Memory — One memory, every agent",
+    title: "Vibe Memory — Shared state and memory for AI agents",
     description,
     images: [
       {
-        url: "/assets/og-vibe-memory-v2.png",
+        url: "/assets/og-vibe-memory-v3.png",
         width: 1200,
         height: 630,
-        alt: "Vibe Memory — One memory, every agent",
+        alt: "Decisions, evidence, and next actions shared across AI agents",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vibe Memory — One memory, every agent",
+    title: "Vibe Memory — Shared state and memory for AI agents",
     description,
-    images: ["/assets/og-vibe-memory-v2.png"],
+    images: ["/assets/og-vibe-memory-v3.png"],
   },
 };
 
@@ -77,7 +77,7 @@ export default function Home() {
           price: "0",
           priceCurrency: "USD",
         },
-        image: "https://vibememory.io/assets/og-vibe-memory-v2.png",
+        image: "https://vibememory.io/assets/og-vibe-memory-v3.png",
         downloadUrl: "https://vibememory.io/downloads/vibe-memory-skill.zip",
         codeRepository: "https://github.com/vibememory/vibememory",
         featureList: [
@@ -95,9 +95,10 @@ export default function Home() {
   return (
     <>
       <SeoJsonLd data={jsonLd} />
+      <link rel="stylesheet" href="/assets/deck.css?v=20261111-deck-1" />
       <LegacyPage
         {...page}
-        scripts={["/assets/app.js"]}
+        scripts={["/assets/app.js", "/assets/deck.js"]}
         slot={{ marker: "<!-- AGENT_SUPPORT_MATRIX -->", node: <><SurfaceCapabilityGuide /><AgentSupportMatrix /></> }}
       />
     </>

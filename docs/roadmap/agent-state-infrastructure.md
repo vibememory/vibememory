@@ -33,7 +33,7 @@ The reviewed implementation already provides:
 | Dependency representation | Versioned, agent-authored relationship graph with arbitrary uppercase relation vocabulary | `RelationInput`, `relationship-contract.json` |
 | Context handoff | Deterministic, byte-bounded Context Bundle with explicit records and 0–2 hop graph expansion | `deterministic.context_bundle` |
 | Reviewed graph changes | Metadata-only audit and snapshot-bound graph diff/apply | `deterministic.py`, `/v1/graph/*` |
-| Harness lifecycle integration | Opt-in adapters for Claude Code, Codex, Cursor, Muse, Hermes and OpenClaw | `agent-adapters/`, `docs/agent-hooks.md` |
+| Harness lifecycle integration | Opt-in adapters for Claude Code, Codex, Cursor, Muse, Hermes, OpenClaw and Antigravity | `agent-adapters/`, `docs/agent-hooks.md` |
 | Authorization | User/namespace partition, per-key/per-MCP grants, non-enumeration and quarantine | `auth.py`, `oauth.py`, `app.py` |
 | Correction and supersession | Versioned `CORRECTS`/`SUPERSEDES`, scope, branches and cycle preservation | `corrections.py`, `tests/test_corrections.py` |
 | Evidence | Exact record/version/hash coordinates on relations and profiles | `EvidenceReference`, profile contracts |
